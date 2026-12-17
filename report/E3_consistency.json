@@ -1,0 +1,214 @@
+{
+  "exp_id": "E3",
+  "params_digest": "a5ecd613413e",
+  "baseline": {
+    "auc": 0.7106541785641248,
+    "gauc": 0.6972334427641999,
+    "ndcg_shown@10": 0.7155929280125243
+  },
+  "field_mismatch": {
+    "rate_overall": 0.0,
+    "fields": [
+      {
+        "field": "u_events",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "u_clicks",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "u_ctr",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "u_cat_events",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "u_cat_ctr",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "rt_cat_cnt_5m",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "rt_cnt_5m",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "rt_seen_item",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "rt_since_last_s",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_events",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_clicks",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_ctr",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_pop_log",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_emb_0",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_emb_1",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_emb_2",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_emb_3",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_emb_4",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_emb_5",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_emb_6",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "i_emb_7",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "ctx_hour",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "ctx_pos",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "field": "ctx_is_rand",
+        "n": 7185,
+        "mismatch": 0,
+        "mismatch_rate": 0.0,
+        "max_abs_diff": 0.0
+      }
+    ],
+    "excluded_fields": [
+      "ctl_blk_hit",
+      "ctl_demote_weight",
+      "ctl_delta_strength"
+    ],
+    "excluded_reason": "control-plane features come from control state, not from the event log"
+  },
+  "checker_sensitivity": {
+    "injected_rate": 0.05,
+    "detected_rate": 0.0453723034098817,
+    "field": "rt_cnt_5m"
+  },
+  "score_drift": {
+    "n": 7185,
+    "p50": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "asof_audit": {
+    "future_rows": 0,
+    "rows": 7185
+  },
+  "pit_vs_latest": {
+    "auc_pit": 0.7228859985916437,
+    "auc_latest": 0.7617348272590208,
+    "inflation": 0.038848828667377044
+  },
+  "leakage_probe": {
+    "auc_pit": 0.7228859985916437,
+    "+3600s": 0.7691553991957217,
+    "+86400s": 0.7681204777978972,
+    "shift_note": "same requests, features read from a later state"
+  }
+}

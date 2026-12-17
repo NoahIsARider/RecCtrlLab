@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rec-control-lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <span class="name">rec-control-lab</span>
+  <span class="kv">dataset <b id="ds">-</b></span>
+  <span class="kv">model <b id="model">-</b></span>
+  <span class="kv">params <b id="digest">-</b></span>
+  <span class="kv">mechanisms <b id="mech">-</b></span>
+  <span class="kv">control <b id="ctrl">-</b></span>
+</header>
+
+<main>
+  <div>
+    <section>
+      <h2>recommend<span class="hint">full-catalogue recall, then rank, then control</span></h2>
+      <div class="row">
+        <select id="user"></select>
+        <button id="refresh">recommend</button>
+        <button id="instruct-toggle">instruction</button>
+        <button id="reset" class="warn">reset state</button>
+        <span class="tag" id="timing"></span>
+      </div>
+      <table>
+        <thead>
+          <tr><th class="num">#</th><th>item</th><th>category</th><th class="num">score</th><th class="num">demote</th><th>action</th></tr>
+        </thead>
+        <tbody id="rec-body"><tr><td colspan="6" class="empty">not requested yet</td></tr></tbody>
+      </table>
+    </section>
+
+    <section id="replay-panel" hidden>
+      <h2>replay diff<span class="hint">same user, control on/off, this item</span></h2>
+      <pre class="json" id="replay-out">{}</pre>
+    </section>
+
+    <section id="instruct-panel" hidden>
+      <h2>preference instruction<span class="hint">single turn -> structured delta</span></h2>
+      <div class="row">
+        <input id="instruct-text" type="text" value="stop recommending c03">
+        <button id="instruct-send">parse</button>
+      </div>
+      <pre class="json" id="instruct-out">{"ops": []}</pre>
+    </section>
+
+    <section>
+      <h2>suppressed in the last request</h2>
+      <table>
+        <thead><tr><th>item</th><th>reason</th></tr></thead>
+        <tbody id="sup-body"><tr><td colspan="2" class="empty">none</td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>event log<span class="hint">appended by this browser session</span></h2>
+      <pre class="json" id="log">[]</pre>
+    </section>
+  </div>
+
+  <div>
+    <section>
+      <h2>control plane state</h2>
+      <ul class="plain" id="control-list"></ul>
+    </section>
+
+    <section>
+      <h2>delta chain</h2>
+      <pre class="json" id="deltas">[]</pre>
+    </section>
+
+    <section>
+      <h2>runs<span class="hint">runs/&lt;exp&gt;/&lt;cell&gt;/metrics.json</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>exp</th><th>cell</th><th class="num">gauc</th><th class="num">sweep</th><th class="num">cdr</th><th class="num">l_eff</th><th>detail</th></tr>
+        </thead>
+        <tbody id="runs-body"><tr><td colspan="7" class="empty">run an experiment first</td></tr></tbody>
+      </table>
+      </div>
+      <pre class="json" id="run-detail">{}</pre>
+    </section>
+
+    <section>
+      <h2>figures</h2>
+      <ul class="plain" id="fig-list"></ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  replay of historical logs plus counterfactual estimation. not an A/B test.
+  CDR is a proxy metric. minute-level effects are rule/KV updates, not online model learning.
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+cell,blk_ttl,diff_topk,diff_theta,penalty_lambda,sweep_direct,sweep_diffuse,sweep_total,l_effect_requests,l_effect_censored,cdr_content,cdr_experience,auc,gauc,ndcg_shown@10,ece,p99_ms,control_write_p99_ms,dispatch_p99_ms,n_events,override_dispatch_mode,override_adapter,override_control,note
+baseline,604800.0,50.0,0.85,0.1,0.0,0.0,0.0,,1.0,0.0,0.0,0.710506455636292,0.6987529797900451,0.7194491524285718,0.2848413473265311,6.244933938141912,0.004100031219422815,0.0,71.0,,,,
+dispatch_buffered,604800.0,50.0,0.85,0.1,0.0,0.0,0.0,,1.0,0.0,0.0,0.7163727492817633,0.704608630709678,0.7160355466744961,0.283891476778713,6.474092045100405,0.003152024000883102,231485.87999999983,25.0,buffered,,,
+calib_movielens,604800.0,50.0,0.85,0.1,0.0,0.0,0.0,,0.0,0.0,0.0,0.9778168288806259,0.9726457672631099,0.8378779128550896,0.005441511155232447,16.07941604335792,0.0,0.0,0.0,,movielens,off,
+calib_movielens_rule,604800.0,50.0,0.85,0.1,0.0,0.0,0.0,,0.0,0.0,0.0,0.9778168288806259,0.9726457672631099,0.8378779128550896,0.005441511155232447,14.142282102257012,0.0,0.0,0.0,,movielens,_rule,
+calib_mind_small,,,,,,,,,,,,,,,,,,,,,,,skipped: FileNotFoundError: data\MINDsmall_train\behaviors.tsv missing; run `python scripts/download_data.py mind_small`
+calib_qilin,,,,,,,,,,,,,,,,,,,,,,,skipped: FileNotFoundError: no interaction table under data\qilin; run scripts/download_data.py qilin

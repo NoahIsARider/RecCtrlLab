@@ -1,0 +1,11 @@
+id: E4
+title: Instruction to delta, with replay
+overrides:
+  max_requests: 1200
+mechanisms:
+  rule_block: true
+  realtime_feat: true
+  periodic_retrain: false
+  llm_delta: true
+eval_set: llm/eval_set.jsonl
+scope: single turn, structured delta only, no dialogue

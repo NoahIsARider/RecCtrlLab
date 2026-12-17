@@ -1,0 +1,66 @@
+{
+  "exp_id": "E5",
+  "design": "time-ordered prefix for retraining; the last 25% is scored only; labels shuffled in one control",
+  "forward_gain_gauc": 0.21644583156695996,
+  "shuffled_gain_gauc": -0.05453967428694473,
+  "in_sample_gain_gauc": 0.20083424774352443,
+  "verdict": "retraining gain survives a strict forward holdout and depends on real labels; the synthetic generator is stationary, so this is not an online-learning claim",
+  "rows": [
+    {
+      "row": "base_forward",
+      "label_mode": "real",
+      "retrain_fraction": 0.75,
+      "n_retrains": 0,
+      "n_train_replay_requests": 1500,
+      "n_holdout_requests": 500,
+      "shuffled_batches": 0,
+      "full_auc": 0.7095717600618014,
+      "full_gauc": 0.6992671623911456,
+      "holdout_auc": 0.7081655052870974,
+      "holdout_gauc": 0.7008042007668551,
+      "holdout_ndcg@10": 0.7334573252037424
+    },
+    {
+      "row": "retrain_forward",
+      "label_mode": "real",
+      "retrain_fraction": 0.75,
+      "n_retrains": 6,
+      "n_train_replay_requests": 1500,
+      "n_holdout_requests": 500,
+      "shuffled_batches": 0,
+      "full_auc": 0.9012244978989511,
+      "full_gauc": 0.9016384485103796,
+      "holdout_auc": 0.9171058761543568,
+      "holdout_gauc": 0.9172500323338151,
+      "holdout_ndcg@10": 0.8391274151428937
+    },
+    {
+      "row": "retrain_forward_shuffled",
+      "label_mode": "shuffled",
+      "retrain_fraction": 0.75,
+      "n_retrains": 6,
+      "n_train_replay_requests": 1500,
+      "n_holdout_requests": 500,
+      "shuffled_batches": 1500,
+      "full_auc": 0.5884928351428296,
+      "full_gauc": 0.5937046373275248,
+      "holdout_auc": 0.6487298630067658,
+      "holdout_gauc": 0.6462645264799104,
+      "holdout_ndcg@10": 0.7084240093411392
+    },
+    {
+      "row": "retrain_full_in_sample",
+      "label_mode": "real",
+      "retrain_fraction": 1.0,
+      "n_retrains": 6,
+      "n_train_replay_requests": 2000,
+      "n_holdout_requests": 0,
+      "shuffled_batches": 0,
+      "full_auc": 0.9012244978989511,
+      "full_gauc": 0.9016384485103796,
+      "holdout_auc": 0.9012244978989511,
+      "holdout_gauc": 0.9016384485103796,
+      "holdout_ndcg@10": 0.8333117711786223
+    }
+  ]
+}

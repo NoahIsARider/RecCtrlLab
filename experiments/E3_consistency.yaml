@@ -1,0 +1,15 @@
+id: E3
+title: Training-serving consistency
+overrides:
+  max_requests: 1200
+mechanisms:
+  rule_block: true
+  realtime_feat: true
+  periodic_retrain: false
+  llm_delta: false
+checks:
+  - field_mismatch      # online snapshot vs point-in-time rebuild, per field
+  - score_drift         # same model, two feature sources
+  - pit_vs_latest       # AUC gap between point-in-time and latest-value join
+  - asof_audit          # duckdb ASOF: any feature row from the future?
+  - leakage_probe       # time-shift perturbation

@@ -1,0 +1,41 @@
+{"text": "别推美妆了，想看无糖食谱", "expected": [{"field": "category", "value": "美妆", "op": "down"}, {"field": "category", "value": "美食", "op": "up"}, {"field": "tag", "value": "无糖", "op": "up"}]}
+{"text": "stop recommending beauty products", "expected": [{"field": "category", "value": "美妆", "op": "down"}]}
+{"text": "more gaming content please", "expected": [{"field": "category", "value": "游戏", "op": "up"}]}
+{"text": "少推点汽车", "expected": [{"field": "category", "value": "汽车", "op": "down"}]}
+{"text": "我对母婴没兴趣，多推教育", "expected": [{"field": "category", "value": "母婴", "op": "down"}, {"field": "category", "value": "教育", "op": "up"}]}
+{"text": "屏蔽数码测评", "expected": [{"field": "category", "value": "数码", "op": "down"}]}
+{"text": "想看高蛋白食谱", "expected": [{"field": "category", "value": "美食", "op": "up"}, {"field": "tag", "value": "高蛋白", "op": "up"}]}
+{"text": "hide sports news", "expected": [{"field": "category", "value": "体育", "op": "down"}]}
+{"text": "多来点旅行vlog", "expected": [{"field": "category", "value": "旅行", "op": "up"}]}
+{"text": "别给我推影视剧了", "expected": [{"field": "category", "value": "影视", "op": "down"}]}
+{"text": "more music, less finance", "expected": [{"field": "category", "value": "音乐", "op": "up"}, {"field": "category", "value": "财经", "op": "down"}]}
+{"text": "拉黑这个旅行的博主，想看财经", "expected": [{"field": "category", "value": "旅行", "op": "down"}, {"field": "category", "value": "财经", "op": "up"}]}
+{"text": "别再推入门课程了", "expected": [{"field": "category", "value": "教育", "op": "down"}, {"field": "tag", "value": "入门", "op": "down"}]}
+{"text": "i am tired of makeup tutorials", "expected": [{"field": "category", "value": "美妆", "op": "down"}]}
+{"text": "推荐点体育视频", "expected": [{"field": "category", "value": "体育", "op": "up"}]}
+{"text": "不想看游戏直播了，多推音乐", "expected": [{"field": "category", "value": "游戏", "op": "down"}, {"field": "category", "value": "音乐", "op": "up"}]}
+{"text": "no more car reviews", "expected": [{"field": "category", "value": "汽车", "op": "down"}]}
+{"text": "想看 beginner 数码", "expected": [{"field": "category", "value": "数码", "op": "up"}, {"field": "tag", "value": "入门", "op": "up"}]}
+{"text": "减少财经内容", "expected": [{"field": "category", "value": "财经", "op": "down"}]}
+{"text": "多推一点母婴", "expected": [{"field": "category", "value": "母婴", "op": "up"}]}
+{"text": "别推无糖饮料", "expected": [{"field": "tag", "value": "无糖", "op": "down"}]}
+{"text": "totally stop showing sports", "expected": [{"field": "category", "value": "体育", "op": "down"}]}
+{"text": "推荐一些汽车入门内容", "expected": [{"field": "category", "value": "汽车", "op": "up"}, {"field": "tag", "value": "入门", "op": "up"}]}
+{"text": "少推体育，多看财经", "expected": [{"field": "category", "value": "体育", "op": "down"}, {"field": "category", "value": "财经", "op": "up"}]}
+{"text": "mute gaming", "expected": [{"field": "category", "value": "游戏", "op": "down"}]}
+{"text": "我想看更多旅行攻略", "expected": [{"field": "category", "value": "旅行", "op": "up"}]}
+{"text": "别推教育广告了", "expected": [{"field": "category", "value": "教育", "op": "down"}]}
+{"text": "再也不想看母婴了", "expected": [{"field": "category", "value": "母婴", "op": "down"}]}
+{"text": "fewer beauty posts", "expected": [{"field": "category", "value": "美妆", "op": "down"}]}
+{"text": "not interested in finance", "expected": [{"field": "category", "value": "财经", "op": "down"}]}
+{"text": "想看一点数码开箱", "expected": [{"field": "category", "value": "数码", "op": "up"}]}
+{"text": "别推音乐了，听腻了", "expected": [{"field": "category", "value": "音乐", "op": "down"}]}
+{"text": "屏蔽美妆7天", "expected": [{"field": "category", "value": "美妆", "op": "down"}]}
+{"text": "你好", "expected": []}
+{"text": "给我讲个笑话", "expected": []}
+{"text": "how does the recommender work", "expected": []}
+{"text": "帮我调一下亮度", "expected": []}
+{"text": "以后别再给我看汽车相关的东西了", "expected": [{"field": "category", "value": "汽车", "op": "down"}]}
+{"text": "我最近迷上健身了，多推荐些", "expected": [{"field": "category", "value": "体育", "op": "up"}]}
+{"text": "美妆类的内容先停一停", "expected": [{"field": "category", "value": "美妆", "op": "down"}]}
+{"text": "帮我少一点育儿方面的推送", "expected": [{"field": "category", "value": "母婴", "op": "down"}]}

@@ -1,0 +1,24 @@
+{
+  "exp_id": "E4",
+  "parser": {
+    "n": 41,
+    "exact_match": 0.9024390243902439,
+    "op_precision": 1.0,
+    "op_recall": 0.9166666666666666,
+    "parser": "rule"
+  },
+  "deltas_applied": 47,
+  "boundary": "single turn, delta only, no dialogue, no generated recommendation text",
+  "delta_effective": {
+    "sweep_total": 230,
+    "reasons": {
+      "delta": 109,
+      "blacklist": 32,
+      "demote": 4
+    }
+  },
+  "replay": {
+    "auc": 0.7106541785641248,
+    "gauc": 0.6972334427641999
+  }
+}

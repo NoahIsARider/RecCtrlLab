@@ -1,0 +1,25 @@
+id: E5
+title: Retrain audit -- strict forward holdout and shuffled-label control
+overrides:
+  max_requests: 2000
+mechanisms:
+  rule_block: false
+  realtime_feat: false
+  periodic_retrain: false
+  llm_delta: false
+# The forward boundary is a time-ordered prefix of the replayed test requests.
+# No request after it is ever used as a retraining sample. Shuffling changes only
+# the labels handed to LightGBM, never the time split or the features.
+rows:
+  - name: base_forward
+    mechanisms: {rule_block: false, realtime_feat: false, periodic_retrain: false, llm_delta: false}
+    overrides: {retrain_holdout_fraction: 0.75}
+  - name: retrain_forward
+    mechanisms: {rule_block: false, realtime_feat: false, periodic_retrain: true, llm_delta: false}
+    overrides: {retrain_holdout_fraction: 0.75}
+  - name: retrain_forward_shuffled
+    mechanisms: {rule_block: false, realtime_feat: false, periodic_retrain: true, llm_delta: false}
+    overrides: {retrain_holdout_fraction: 0.75, retrain_label_mode: shuffled}
+  - name: retrain_full_in_sample
+    mechanisms: {rule_block: false, realtime_feat: false, periodic_retrain: true, llm_delta: false}
+    overrides: {retrain_holdout_fraction: 1.0}

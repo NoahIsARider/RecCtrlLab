@@ -1,0 +1,33 @@
+id: E1
+title: Feedback effect latency and the suppression/damage frontier
+overrides:
+  max_requests: 2000
+mechanisms:
+  rule_block: true
+  realtime_feat: true
+  periodic_retrain: false
+  llm_delta: false
+grid:
+  blk_ttl: [3600, 86400, 604800]
+  diff_topk: [10, 50, 200]
+  diff_theta: [0.70, 0.85, 0.95]
+  penalty_lambda: [0.01, 0.1, 0.5]
+combos:
+  - diff_topk: 10
+    diff_theta: 0.95
+  - diff_topk: 50
+    diff_theta: 0.85
+  - diff_topk: 200
+    diff_theta: 0.70
+  - diff_topk: 50
+    diff_theta: 0.95
+    penalty_lambda: 0.5
+sensitivity:
+  W: [2, 3, 5]
+  delta: [0.3, 0.5, 0.7]
+  T: [10, 20, 50]
+repeats: 3                # three seeds on reference + combo cells, not the whole grid
+repeat_cells: [reference, combo_0, combo_1, combo_2, combo_3]
+theta_geometry:           # harder embeddings so the theta sweep actually binds
+  adapter: synthetic_hard
+  thetas: [0.70, 0.85, 0.95]

@@ -1,0 +1,51 @@
+# Three profiles: core (default), streaming, llm.
+# Everything optional is behind a profile so `docker compose up` stays a one-liner.
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RCL_STORE: ${RCL_STORE:-local}
+      RCL_BUS: ${RCL_BUS:-inproc}
+      RCL_REDIS_URL: redis://redis:6379/0
+      RCL_BROKER: redpanda:9092
+      RCL_PROFILE: ${RCL_PROFILE:-core}
+    volumes:
+      - ./runs:/app/runs
+      - ./report:/app/report
+      - ./data:/app/data
+    command: ["uvicorn", "web.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  redpanda:
+    image: redpandadata/redpanda:v24.1.7
+    profiles: ["streaming", "llm"]
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp=1
+      - --memory=1G
+      - --reserve-memory=0M
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:9092
+
+  # Qwen instruction parser. Without a GPU it falls back to the rule parser.
+  llm:
+    build: .
+    profiles: ["llm"]
+    environment:
+      RCL_LLM_MODEL: ${RCL_LLM_MODEL:-Qwen/Qwen2.5-0.5B-Instruct}
+    command: ["python", "-m", "llm.server"]

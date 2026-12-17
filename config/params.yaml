@@ -1,0 +1,40 @@
+# Parameter registry. Every run copies this file into runs/<exp_id>/params.json.
+# Units: ttl values are seconds; request windows are counted in requests.
+
+data:
+  adapter: synthetic          # synthetic | kuairand_1k | qilin | movielens | mind_small
+  path: data/kuairand_1k      # ignored by the synthetic adapter
+  max_events: 120000          # 0 = no cap
+  train_ratio: 0.6            # time-ordered split, never random
+  max_requests: 2500          # cap on replayed requests (0 = no cap)
+  seed: 42
+
+control:
+  blk_ttl: 604800             # 7d blacklist ttl
+  demote_ttl: 259200          # 3d diffusion ttl
+  diff_topk: 50
+  diff_theta: 0.85
+  penalty_lambda: 0.1
+  delta_ttl: 604800
+  realtime_context_window: 300  # seconds, 5min category interaction window
+  session_gap: 1800           # seconds, idle gap that closes a session
+  dispatch_timeout: 2.0       # seconds, timeout-based dispatch trigger
+  late_tolerance: 30.0        # seconds, watermark lateness
+
+measure:
+  W: 3                        # confirmation window (requests)
+  delta: 0.5                  # exposure-drop threshold
+  T: 20                       # sweep observation window (requests)
+  T_max: 60                   # max lookahead for L_effect (requests)
+  baseline_window: 50         # prior requests used for the baseline exposure rate
+
+rank:
+  n_candidates: 200
+  n_output: 20
+  lgb_trees: 120
+  lgb_leaves: 31
+  lgb_lr: 0.05
+  retrain_every_s: 3600       # periodic incremental retrain interval (not ODL)
+  retrain_max_samples: 40000
+  retrain_label_mode: real    # audit only: real | shuffled (E5); never shuffled in core runs
+  retrain_holdout_fraction: 1.0  # audit only: share of replay used for retraining (E5)

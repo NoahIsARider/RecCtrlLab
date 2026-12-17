@@ -1,0 +1,14 @@
+id: E0
+title: Ranking base without the control plane
+overrides:
+  max_requests: 2000
+mechanisms:
+  rule_block: false
+  realtime_feat: true
+  periodic_retrain: false
+  llm_delta: false
+calibration:
+  # optional second datasets; skipped automatically when not on disk
+  - movielens
+  - mind_small
+  - qilin

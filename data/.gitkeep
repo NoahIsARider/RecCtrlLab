@@ -1,0 +1,11 @@
+# Dataset placeholders.
+
+`data/` is git-ignored except for this file. Real datasets go in:
+
+    data/kuairand_1k/      log_standard_*.csv, video_features_basic_1k.csv
+    data/ml-25m/           ratings.csv, movies.csv
+    data/MINDsmall_train/  behaviors.tsv, news.tsv
+    data/qilin/            interaction table (csv or parquet)
+
+`data/cache/` holds the materialised synthetic dataset; delete it to force
+regeneration with a different seed or size.

@@ -1,0 +1,19 @@
+id: E2
+title: Four-mechanism ablation at one window
+overrides:
+  max_requests: 2000
+rows:
+  - name: base
+    mechanisms: {rule_block: false, realtime_feat: false, periodic_retrain: false, llm_delta: false}
+  - name: plus_rule
+    mechanisms: {rule_block: true, realtime_feat: false, periodic_retrain: false, llm_delta: false}
+  - name: plus_realtime
+    mechanisms: {rule_block: false, realtime_feat: true, periodic_retrain: false, llm_delta: false}
+  - name: plus_retrain
+    mechanisms: {rule_block: false, realtime_feat: false, periodic_retrain: true, llm_delta: false}
+  - name: plus_llm_delta
+    mechanisms: {rule_block: false, realtime_feat: false, periodic_retrain: false, llm_delta: true}
+  - name: rule_plus_retrain
+    mechanisms: {rule_block: true, realtime_feat: false, periodic_retrain: true, llm_delta: false}
+  - name: all_on
+    mechanisms: {rule_block: true, realtime_feat: true, periodic_retrain: true, llm_delta: true}

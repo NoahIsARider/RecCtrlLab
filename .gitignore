@@ -1,0 +1,27 @@
+# data & runs
+data/**
+!data/.gitkeep
+runs/
+artifacts/
+*.parquet
+*.log
+*.err
+
+# local scratch
+.screenshots/
+.tmp_*.py
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env

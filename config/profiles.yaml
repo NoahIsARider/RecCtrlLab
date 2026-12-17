@@ -1,0 +1,34 @@
+# Mechanism switches and degradation configuration.
+# core      : FastAPI + Redis + numpy similarity + self-built pit join (no GPU)
+# streaming : core + Redpanda event bus
+# llm       : streaming + local Qwen instruction parser
+
+profiles:
+  core:
+    bus: inproc
+    store: local
+    diffusion: numpy
+    llm: rule
+  streaming:
+    bus: redpanda
+    store: redis
+    diffusion: numpy
+    llm: rule
+  llm:
+    bus: redpanda
+    store: redis
+    diffusion: numpy
+    llm: qwen
+
+# Ablation switches. E2 toggles exactly these, nothing else.
+mechanisms:
+  rule_block: true
+  realtime_feat: true
+  periodic_retrain: true
+  llm_delta: true
+
+degradation:
+  bus_fallback: [redpanda, redis_streams, inproc_queue, parquet_append]
+  store_fallback: [redis, local_dict]
+  diffusion_fallback: [faiss, numpy]
+  llm_fallback: [qwen, rule, pregen]
